@@ -39,3 +39,10 @@ Create another `Panel` under `Inventory` named `Title` with the panel asset and 
 Create `UI->Text` under `Title` and center the text on `Title` with the content "Inventory". Customize text to liking
 
 Select `Canvas` (parent of `Inventory`) and set the `UI Scale Mode` to `Scale With Screen Size` and slide `Match` all the way to `Height`
+
+# Finals
+Go into a `Icon` set the `Source Image` to `None` and disable the `Image` component.
+
+Go to a `Remove Button`, uncheck `Interactible` in the `Button` component and set the alpha to 0 in `Disabled Color`.
+
+Click on `InventorySlot` and apply to the prefab
