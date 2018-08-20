@@ -6,7 +6,7 @@ Set all their `Texture Type` to `Sprite (2D and UI)`
 
 Set the placeholders `Max Size` to 64
 
-# header
+# Panels and More Panels
 
 Go to `Hierachy` and create an `UI->Panel` named `Inventory`
 
@@ -20,7 +20,7 @@ Create another child under `ItemsParent` named `InventorySlot`. Set the `Width` 
 
 Under `InventorySlot` create an `UI->Image`. Set the `Source Image` with asset and dimensions to 32x32
 
-# header
+# Clicking on Slots
 
 Select `InventorySlot` and create a `Button` component. Set `None` for `Navigation`
 
@@ -32,7 +32,7 @@ Drag `InventorySlot` into the project tab to make it a prefab. Duplicate `Invent
 
 For `ItemsParent` add a new component `Grid Layout Group` and set the `Cell Size` to match 60x60. Customize appropriate spacing and padding. Finally scale the `ItemsParent` to fit slots.
 
-# header
+# Title Bar
 
 Create another `Panel` under `Inventory` named `Title` with the panel asset and set 255 for alpha. Shrink and center to the top of `ItemsParent`
 
@@ -40,7 +40,7 @@ Create `UI->Text` under `Title` and center the text on `Title` with the content 
 
 Select `Canvas` (parent of `Inventory`) and set the `UI Scale Mode` to `Scale With Screen Size` and slide `Match` all the way to `Height`
 
-# Finals
+# Finishing Touches
 Go into a `Icon` set the `Source Image` to `None` and disable the `Image` component.
 
 Go to a `Remove Button`, uncheck `Interactible` in the `Button` component and set the alpha to 0 in `Disabled Color`.
