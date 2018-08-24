@@ -22,15 +22,18 @@ void Start ()
 
 Create a new script `InventorySlot` on a slot with `using UnityEngine.UI;`
 
-Create a method to add item to the slow
+Create a method to add item to the slot and add an `Icon` to the component
 ```
 public Image icon;
+public Button removeButton
 Item item;
 
 public void AddItem(Item newItem)
 {
     item = newItem;
-    icon.sprite = item.icon;     icon.enabled = true;
+    icon.sprite = item.icon;
+    icon.enabled = true;
+    removeButton.interactable = true;
 }
 ```
 And also a method to remove it
@@ -40,6 +43,7 @@ public void ClearSlot()
         item = null;
         icon.sprite = null;
         icon.enabled = false;
+        removeButton.interactable = false;
     }
 ```
 Return to `InventoryUI` and create reference to the slots you just made.
@@ -72,3 +76,14 @@ void UpdateUI()
     }
 }
 ```
+
+# Button Actions
+Create a new function in `InventorySlot`
+```
+public void OnRemoveButton()
+{
+    Inventory.instance.Remove(item);
+}
+```
+Under `RemoveButton`, add an OnClick event, point it to `InventorySlot` and select `OnRemoveButton()`
+
