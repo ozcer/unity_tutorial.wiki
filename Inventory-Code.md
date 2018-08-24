@@ -77,7 +77,7 @@ void UpdateUI()
 }
 ```
 
-# Button Actions
+# Removing Item
 Create a new function in `InventorySlot`
 ```
 public void OnRemoveButton()
@@ -87,3 +87,43 @@ public void OnRemoveButton()
 ```
 Under `RemoveButton`, add an OnClick event, point it to `InventorySlot` and select `OnRemoveButton()`
 
+# Using Item
+Create a virtual function for `Item`
+```
+public virtual void Use()
+{
+    Debug.Log("Use " + name);
+}
+```
+
+Also a function under `InventorySlot`
+```
+public void UseItem()
+{
+    if (item != null)
+    {
+        item.Use();
+    }
+}
+```
+Now create a onclick event for the `ItemButton` like before but with the `UseItem()` function
+
+# Show and Hide Inventory
+Add the follow function in the `Update` of `InventoryUI`
+```
+private void Update()
+    {
+        if (Input.GetButtonDown("Inventory"))
+        {
+            inventoryUI.SetActive(!inventoryUI.activeSelf);
+        }
+    }
+```
+Add the new key input by going to `Edit`->`Project Settings`->`Input` and increase the size by 1 and rename the new input to `Inventory`. Set the positive buttons accordingly
+
+# Only Move when Clicking on Gound
+add the following check in `PlayerController`'s `Update()`
+```
+if (EventSystem.current.IsPointerOverGameObject())
+        return;
+```
